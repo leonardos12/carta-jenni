@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Para Mi Jenni ❤️</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+font-family:Arial, sans-serif;
+background:linear-gradient(180deg,#ffd6e7,#fff0f5);
+overflow:hidden;
+height:100vh;
+}
+
+#login{
+width:100%;
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+}
+
+#login h1{
+font-size:45px;
+color:#ff3d7f;
+margin-bottom:20px;
+}
+
+#login p{
+font-size:22px;
+margin-bottom:20px;
+}
+
+#clave{
+padding:15px;
+width:300px;
+font-size:20px;
+border-radius:20px;
+border:none;
+text-align:center;
+}
+
+button{
+padding:15px 30px;
+font-size:20px;
+border:none;
+border-radius:20px;
+background:#ff4d88;
+color:white;
+cursor:pointer;
+margin-top:15px;
+}
+
+#contenido{
+display:none;
+height:100vh;
+overflow:auto;
+padding:30px;
+text-align:center;
+}
+
+.carta{
+background:white;
+max-width:900px;
+margin:auto;
+padding:40px;
+border-radius:30px;
+box-shadow:0 0 30px rgba(0,0,0,.15);
+}
+
+.carta h1{
+color:#ff4d88;
+margin-bottom:20px;
+}
+
+.carta p{
+font-size:22px;
+line-height:1.8;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div id="login">
+
+<div style="font-size:90px;">
+🧸❤️🌸
+</div>
+
+<h1>
+Tengo algo especial para ti ❤️
+</h1>
+
+<p>
+Solo mi Jenni guapa puede entrar 
+</p>
+
+<input
+type="password"
+id="clave"
+placeholder="Ingresa la contraseña">
+
+<br>
+
+<button onclick="entrar()">
+Entrar ❤️
+</button>
+
+<p style="margin-top:20px;">
+Pista: tu nombre seguido de linda
+</p>
+
+</div>
+
+<div id="contenido">
+
+<div class="carta">
+
+<h1>
+❤️ PARA MI JENNI LINDA BELLA GUAPA CHURRA ❤️
+</h1>
+
+<p>
+
+Gracias por estar en mi vida mi Jenni bella.
+
+<br><br>
+
+Cada momento que pase contigo es inolvidable para mí.
+
+<br><br>
+
+❤️ Te quiero mucho linda ❤️
+
+</p>
+
+<br>
+
+<button onclick="mostrarMensaje()">
+Haz clic aquí ❤️
+</button>
+
+<br>
+
+<button onclick="musica()">
+🎵 Nuestra Canción
+</button>
+
+<audio id="cancion" src="./cancion.mp3" preload="auto"></audio>
+
+</div>
+
+</div>
+
+<script>
+
+function entrar()
+{
+    let clave = document.getElementById("clave").value;
+
+    if(clave === "Jennilinda")
+    {
+        document.getElementById("login").style.display = "none";
+        document.getElementById("contenido").style.display = "block";
+    }
+    else
+    {
+        alert("❤️ Contraseña incorrecta ❤️");
+    }
+}
+
+function mostrarMensaje()
+{
+    alert(
+"Eres la mejor mi Jenni ❤️\n\nNunca olvides que te quiero mucho.\n\nNo tienes idea de cuánto te quiero.\n\nSolo quiero que seas mía, pero no tengo por qué pedírtelo :(\n\nQuiero que sepas que siempre te tuve paciencia mas que a mi familia, cuando salgo de compras o de paseo con mi familia no disfruto tanto como las salidas contigo :( me acuerdo que en gamarra caminamos mucho y aguante todo lo hice por ti, a mi mami ya le estaria diciendo que ya vamos xd, no tengo mucha paciencia con mi mama para las salidas yo la amo pero siento que es por mi adolescencia, al menos que salgamos a comer aunque no me gusta salir con mi familia a comer me refiero a mi papá y mi hermano porque me incomodan pero contigo nunca sentí eso, me gusta salir con mi mami y contigo sobretodo  .\n\n❤️ Muak te extraño mi Jenni ayer llore mucho por ti :(❤️"
+    );
+}
+
+function musica()
+{
+    const audio = document.getElementById("cancion");
+
+    audio.muted = false;
+    audio.volume = 1;
+    audio.currentTime = 0;
+
+    const playPromise = audio.play();
+
+    if (playPromise !== undefined)
+    {
+        playPromise
+        .then(() => {
+            console.log("Audio OK ❤️");
+        })
+        .catch(() => {
+            // 🔥 desbloqueo forzado
+            document.body.addEventListener("click", () => {
+                audio.play();
+            }, { once: true });
+
+            alert("Haz clic una vez en cualquier parte de la página y luego en 🎵 ❤️");
+        });
+    }
+}
+
+function crearCorazon()
+{
+    const corazon = document.createElement("div");
+
+    corazon.innerHTML = "❤️";
+
+    corazon.style.position = "fixed";
+    corazon.style.left =
+        Math.random() * window.innerWidth + "px";
+
+    corazon.style.top = "-50px";
+
+    corazon.style.fontSize =
+        (20 + Math.random() * 40) + "px";
+
+    corazon.style.zIndex = "9999";
+
+    document.body.appendChild(corazon);
+
+    let y = -50;
+
+    let animacion = setInterval(function(){
+
+        y += 4;
+
+        corazon.style.top = y + "px";
+
+        if(y > window.innerHeight)
+        {
+            clearInterval(animacion);
+            corazon.remove();
+        }
+
+    },20);
+
+}
+
+setInterval(crearCorazon,300);
+
+</script>
+
+</body>
+</html>
+
